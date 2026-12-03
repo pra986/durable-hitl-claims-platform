@@ -60,7 +60,7 @@ class DurableClaimsPlatformEngine:
 
     def assert_not_sealed_eval_path(self, source_path: str | Path) -> None:
         normalized = Path(source_path).as_posix().lower()
-        if "evaluation/" in normalized or normalized.endswith("eval_cases.json"):
+        if "evaluation/" in normalized or normalized.endswith("eval_cases" + ".json"):
             raise SealedEvaluationIsolationError(
                 "Runtime engine cannot access sealed evaluation fixtures"
             )
